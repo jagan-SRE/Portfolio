@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jagan Pudari — SRE & Platform Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;1,300&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b12;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --border: #1a2540;
+    --border2: #243050;
+    --green: #00ff88;
+    --green2: #00cc6a;
+    --green-dim: rgba(0,255,136,0.08);
+    --green-glow: rgba(0,255,136,0.15);
+    --amber: #ffb800;
+    --blue: #4da8ff;
+    --red: #ff5555;
+    --text: #e2e8f0;
+    --muted: #4a5568;
+    --dim: #2d3748;
+    --mono: 'JetBrains Mono', monospace;
+    --serif: 'Fraunces', serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    box-shadow: 0 0 10px var(--green), 0 0 20px var(--green-glow);
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(0,255,136,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* Noise texture */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.3;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(8,11,18,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--muted); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::before {
+    content: '// ';
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::before { opacity: 1; }
+
+  .nav-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--green);
+  }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,255,136,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(77,168,255,0.03) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border2);
+    background: var(--green-dim);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero-prompt {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-prompt::before { content: '> '; color: var(--green); }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    margin-top: 16px;
+    letter-spacing: 0.03em;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  .hero-sub .highlight { color: var(--green); }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: none;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #000;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: var(--green2);
+    box-shadow: 0 0 30px rgba(0,255,136,0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border2);
+    color: var(--muted);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: var(--green-dim);
+  }
+
+  /* Terminal card floating right */
+  .hero-terminal {
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 380px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 12px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,255,136,0.05);
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .t-dot.r { background: #ff5f57; }
+  .t-dot.y { background: #febc2e; }
+  .t-dot.g { background: #28c840; }
+
+  .terminal-title {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .terminal-body {
+    padding: 20px;
+    line-height: 2;
+  }
+
+  .t-line { display: flex; gap: 8px; }
+  .t-prompt { color: var(--green); flex-shrink: 0; }
+  .t-cmd { color: var(--text); }
+  .t-output { color: var(--muted); padding-left: 16px; }
+  .t-key { color: var(--blue); }
+  .t-val { color: var(--amber); }
+  .t-success { color: var(--green); }
+  .t-cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--green);
+    animation: blink 1s infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  /* Sections */
+  section {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--border2);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  h2 em { font-style: italic; color: var(--green); font-weight: 300; }
+
+  /* Metrics strip */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 80px;
+  }
+
+  .metric {
+    background: var(--bg2);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .metric-val {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 80px;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .skill-card:hover {
+    border-color: var(--border2);
+    background: var(--bg3);
+    transform: translateY(-2px);
+  }
+
+  .skill-card:hover::before { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .skill-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .tag.green { border-color: rgba(0,255,136,0.3); color: var(--green); background: var(--green-dim); }
+
+  /* Experience */
+  .exp-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .exp-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .exp-item:hover { border-color: var(--border2); }
+
+  .exp-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 32px;
+    cursor: pointer;
+  }
+
+  .exp-num {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 300;
+    width: 24px;
+  }
+
+  .exp-meta { flex: 1; }
+
+  .exp-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 16px;
+  }
+
+  .exp-company span { color: var(--green); }
+
+  .exp-dates {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .exp-body {
+    padding: 0 32px 28px 80px;
+    display: none;
+  }
+
+  .exp-item.open .exp-body { display: block; }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exp-bullets li {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-size: 11px;
+  }
+
+  .exp-bullets li strong { color: var(--text); }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at var(--mx, 50%) var(--my, 50%), rgba(0,255,136,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover { border-color: rgba(0,255,136,0.3); transform: translateY(-3px); }
+  .project-card:hover::after { opacity: 1; }
+
+  .project-num {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-link {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-size: 18px;
+    color: var(--muted);
+    transition: color 0.2s;
+    text-decoration: none;
+  }
+
+  .project-card:hover .project-link { color: var(--green); }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact-val {
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-val:hover { color: var(--green); }
+
+  /* Status badge */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green-dim);
+    border: 1px solid rgba(0,255,136,0.2);
+    border-radius: 2px;
+    padding: 12px 20px;
+    font-size: 12px;
+    color: var(--green);
+    margin-bottom: 32px;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-terminal { display: none; }
+    section { padding: 60px 24px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">jp<span>@sre</span>:~$</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    Open to work · OPT Ready
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="status-dot"></div>
+      Available for SRE · Platform · Cloud roles
+    </div>
+    <div class="hero-prompt">whoami</div>
+    <h1>Jagan<br><em>Pudari</em></h1>
+    <p class="hero-sub">
+      Platform & Site Reliability Engineer with <span class="highlight">5 years</span> keeping<br>
+      Kubernetes clusters healthy and engineers sleeping at night.<br>
+      <span class="highlight">99.9%+ uptime</span> · <span class="highlight">60% faster deploys</span> · <span class="highlight">40% fewer incidents</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">↗ Get in touch</a>
+      <a href="https://github.com/jagan-SRE" target="_blank" class="btn btn-outline">// github.com/jagan-SRE</a>
+    </div>
+  </div>
+
+  <!-- Terminal card -->
+  <div class="hero-terminal">
+    <div class="terminal-bar">
+      <div class="t-dot r"></div>
+      <div class="t-dot y"></div>
+      <div class="t-dot g"></div>
+      <div class="terminal-title">jagan@sre — bash</div>
+    </div>
+    <div class="terminal-body">
+      <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> kubectl get nodes</span></div>
+      <div class="t-output"><span class="t-key">NAME</span>          <span class="t-val">STATUS</span>   <span class="t-key">ROLES</span></div>
+      <div class="t-output">prod-node-01  <span class="t-success">Ready</span>    control-plane</div>
+      <div class="t-output">prod-node-02  <span class="t-success">Ready</span>    worker</div>
+      <div class="t-output">prod-node-03  <span class="t-success">Ready</span>    worker</div>
+      <br>
+      <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> uptime_slo --check</span></div>
+      <div class="t-output"><span class="t-success">✓</span> SLO: <span class="t-val">99.97%</span> (target: 99.9%)</div>
+      <div class="t-output"><span class="t-success">✓</span> Error budget: <span class="t-val">87%</span> remaining</div>
+      <div class="t-output"><span class="t-success">✓</span> MTTD: <span class="t-val">4m 12s</span> (↓40%)</div>
+      <br>
+      <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> terraform plan</span></div>
+      <div class="t-output"><span class="t-success">✓</span> Plan: <span class="t-val">12</span> to add, <span class="t-val">0</span> to destroy</div>
+      <div class="t-output"><span class="t-success">✓</span> Ready in <span class="t-val">28m</span> (was 3 days)</div>
+      <br>
+      <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> <span class="t-cursor"></span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT / METRICS -->
+<section id="about">
+  <div class="section-label">01 // About</div>
+  <h2>When production fails<br>at <em>3am</em>, I'm the call.</h2>
+
+  <div class="metrics fade-up">
+    <div class="metric">
+      <div class="metric-val">5</div>
+      <div class="metric-label">Years experience</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">99.9<span style="font-size:24px">%</span></div>
+      <div class="metric-label">Uptime SLO maintained</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">60<span style="font-size:24px">%</span></div>
+      <div class="metric-label">Faster deployments</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">40<span style="font-size:24px">%</span></div>
+      <div class="metric-label">MTTD reduction</div>
+    </div>
+  </div>
+
+  <p style="font-size:15px; color: var(--muted); max-width: 680px; line-height: 1.9; font-family: var(--serif); font-weight: 300;" class="fade-up">
+    I'm a Platform & SRE engineer who's spent 5 years running Kubernetes-hosted services at production scale — across AWS EKS and Azure AKS. I build infrastructure that sustains 99.9%+ uptime SLOs, detects incidents before users notice, and recovers fast when things break. Not just YAML. I write Python automation, design observability stacks, author Terraform modules, and drive blameless postmortems that actually change systems.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 // Skills</div>
+  <h2>Full-stack <em>infrastructure</em><br>engineering.</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">☸</div>
+      <div class="skill-name">Kubernetes & Containers</div>
+      <div class="skill-tags">
+        <span class="tag green">AKS</span>
+        <span class="tag green">EKS</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Helm</span>
+        <span class="tag">RBAC</span>
+        <span class="tag">HPA</span>
+        <span class="tag">StatefulSets</span>
+        <span class="tag">Ingress</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">☁</div>
+      <div class="skill-name">Cloud Platforms</div>
+      <div class="skill-tags">
+        <span class="tag green">AWS</span>
+        <span class="tag green">Azure</span>
+        <span class="tag">EKS · EC2 · S3</span>
+        <span class="tag">Lambda</span>
+        <span class="tag">API Gateway</span>
+        <span class="tag">GCP ↗</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">⚙</div>
+      <div class="skill-name">IaC & CI/CD</div>
+      <div class="skill-tags">
+        <span class="tag green">Terraform</span>
+        <span class="tag green">GitHub Actions</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">GitOps</span>
+        <span class="tag">Helm Charts</span>
+        <span class="tag">Trivy</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Observability</div>
+      <div class="skill-tags">
+        <span class="tag green">Prometheus</span>
+        <span class="tag green">Grafana</span>
+        <span class="tag green">Dynatrace</span>
+        <span class="tag">ELK Stack</span>
+        <span class="tag">SLO/SLI</span>
+        <span class="tag">CloudWatch</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Code & Automation</div>
+      <div class="skill-tags">
+        <span class="tag green">Python</span>
+        <span class="tag green">Bash</span>
+        <span class="tag">Go ↗</span>
+        <span class="tag">SQL</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Ruby on Rails</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🛡</div>
+      <div class="skill-name">SRE Practices</div>
+      <div class="skill-tags">
+        <span class="tag green">Incident management</span>
+        <span class="tag green">Blameless postmortems</span>
+        <span class="tag">Capacity planning</span>
+        <span class="tag">RCA</span>
+        <span class="tag">On-call</span>
+        <span class="tag">Error budgets</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">03 // Experience</div>
+  <h2>5 years keeping<br><em>systems alive.</em></h2>
+
+  <div class="exp-list">
+    <div class="exp-item open fade-up">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-num">01</div>
+        <div class="exp-meta">
+          <div class="exp-title">DevOps / Platform Engineer</div>
+          <div class="exp-company"><span>CardsPal</span> · Singapore · Hybrid</div>
+        </div>
+        <div class="exp-dates">Jan 2022 – Feb 2024<br>2 yrs 2 mos</div>
+      </div>
+      <div class="exp-body">
+        <ul class="exp-bullets">
+          <li>Owned reliability of <strong>20+ microservices</strong> across AKS and EKS production clusters — maintained <strong>99.9%+ uptime SLO</strong> and served as primary escalation for all P1 incidents</li>
+          <li>Designed SLO-driven observability with Prometheus, Grafana, and Dynatrace — built dashboards answering "is the system healthy?" reducing <strong>MTTD by ~40%</strong></li>
+          <li>Engineered GitHub Actions CI/CD with parallel test stages, Trivy scanning, and zero-downtime Helm rollouts — cut <strong>deployment time by 60%</strong>, shipped features <strong>3× faster</strong></li>
+          <li>Authored reusable Terraform IaC modules — compressed provisioning from <strong>3 days to 30 minutes</strong> per environment</li>
+          <li>Built Python and Bash self-service automation saving <strong>5+ hours/week</strong> of manual toil</li>
+          <li>Engineered ADF pipelines ingesting <strong>~50GB/day</strong> into Databricks Delta Lake for ML analytics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-header" onclick="toggleExp(this)">
+        <div class="exp-num">02</div>
+        <div class="exp-meta">
+          <div class="exp-title">Site Reliability Engineer</div>
+          <div class="exp-company"><span>Network Guard</span> · Singapore · On-site</div>
+        </div>
+        <div class="exp-dates">Feb 2019 – Dec 2021<br>2 yrs 11 mos</div>
+      </div>
+      <div class="exp-body">
+        <ul class="exp-bullets">
+          <li>Owned end-to-end SRE for production network infrastructure — led incident management, RCA, and blameless postmortems reducing repeat incidents by <strong>~35%</strong></li>
+          <li>Improved uptime from <strong>~97% to 99.5%+</strong> through load testing, capacity planning, and fault-pattern analysis</li>
+          <li>Built Python and Bash automation cutting <strong>on-call toil by ~4 hours/week</strong></li>
+          <li>Authored <strong>10+ operational runbooks</strong> establishing shared reliability culture across DevOps and network teams</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">04 // Projects</div>
+  <h2>Built in the <em>open.</em></h2>
+
+  <div class="projects-grid">
+    <a href="https://github.com/jagan-SRE/DevOps-hands-on" target="_blank" class="project-card fade-up">
+      <div class="project-num">01 // 45-day lab</div>
+      <div class="project-title">Cloud Native DevOps Platform</div>
+      <div class="project-desc">
+        Structured 45-day program covering the full DevOps stack — Kubernetes (RBAC, HPA, StatefulSets, Ingress), Jenkins CI/CD on EKS, Prometheus/Grafana monitoring, and Terraform-provisioned AWS infrastructure. Every folder is a working artifact.
+      </div>
+      <div class="project-stack">
+        <span class="tag green">Kubernetes</span>
+        <span class="tag green">Terraform</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">AWS EKS</span>
+        <span class="tag">Prometheus</span>
+        <span class="tag">Grafana</span>
+        <span class="tag">Helm</span>
+      </div>
+      <div class="project-link">↗</div>
+    </a>
+
+    <a href="https://github.com/jagan-SRE" target="_blank" class="project-card fade-up">
+      <div class="project-num">02 // api engineering</div>
+      <div class="project-title">Rails JSON API — Transaction Processing</div>
+      <div class="project-desc">
+        Production-grade REST API built in Ruby on Rails 8 — service object architecture, strong parameter validation, SQLite persistence, and structured error handling. Debugged real-world CSRF, reserved method naming, and type mismatch issues.
+      </div>
+      <div class="project-stack">
+        <span class="tag green">Ruby on Rails 8</span>
+        <span class="tag green">Python</span>
+        <span class="tag">REST API</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Docker</span>
+      </div>
+      <div class="project-link">↗</div>
+    </a>
+
+    <a href="https://github.com/jagan-SRE" target="_blank" class="project-card fade-up">
+      <div class="project-num">03 // data engineering</div>
+      <div class="project-title">ADF → Databricks Delta Lake Pipeline</div>
+      <div class="project-desc">
+        Production data pipeline at CardsPal ingesting ~50GB/day from 5+ source systems into Databricks Delta Lake. SQL-based transformations, structured error handling, retry logic, and Grafana-based pipeline health monitoring.
+      </div>
+      <div class="project-stack">
+        <span class="tag green">Azure Data Factory</span>
+        <span class="tag green">Databricks</span>
+        <span class="tag">Delta Lake</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Python</span>
+        <span class="tag">Grafana</span>
+      </div>
+      <div class="project-link">↗</div>
+    </a>
+
+    <a href="https://github.com/jagan-SRE" target="_blank" class="project-card fade-up">
+      <div class="project-num">04 // infrastructure</div>
+      <div class="project-title">Terraform EC2 — AWS IaC Lifecycle</div>
+      <div class="project-desc">
+        AWS EC2 infrastructure from scratch using Terraform modular patterns — custom VPC, security groups, IAM key pairs, and full IaC lifecycle: init → plan → apply → destroy. Applied AWS Well-Architected security principles throughout.
+      </div>
+      <div class="project-stack">
+        <span class="tag green">Terraform</span>
+        <span class="tag green">AWS EC2</span>
+        <span class="tag">VPC</span>
+        <span class="tag">IAM</span>
+        <span class="tag">Security Groups</span>
+      </div>
+      <div class="project-link">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">05 // Contact</div>
+  <h2>Let's build something<br><em>reliable.</em></h2>
+
+  <div class="status-badge fade-up">
+    <div class="status-dot"></div>
+    Open to SRE · Platform · Cloud Engineering · Data Engineering roles
+    &nbsp;·&nbsp; OPT authorized · STEM eligible · Available immediately
+  </div>
+
+  <div class="contact-grid fade-up">
+    <div>
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <a href="mailto:Pudarijagan47@gmail.com" class="contact-val">Pudarijagan47@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Phone</div>
+        <a href="tel:3143581346" class="contact-val">(314) 358-1346</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Location</div>
+        <div class="contact-val">Greater St. Louis, MO · Open to remote & relocation</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Work Authorization</div>
+        <div class="contact-val" style="color:var(--green)">OPT · STEM extension eligible · No sponsorship required (3 yrs)</div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-item">
+        <div class="contact-label">LinkedIn</div>
+        <a href="https://linkedin.com/in/jaganpudari" target="_blank" class="contact-val">linkedin.com/in/jaganpudari</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">GitHub</div>
+        <a href="https://github.com/jagan-SRE" target="_blank" class="contact-val">github.com/jagan-SRE</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Certification</div>
+        <div class="contact-val">AWS Cloud Practitioner · Google GHA Passed ✓</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Education</div>
+        <div class="contact-val">M.S. IT Management · Webster University · 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>jp@sre:~$ <span style="color:var(--green)">echo</span> "systems healthy. uptime 99.9%"</div>
+  <div>Jagan Pudari · SRE & Platform Engineer · St. Louis, MO</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .skill-card, .project-card, .exp-header').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1.5)';
+      ring.style.borderColor = 'rgba(0,255,136,0.6)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.borderColor = 'rgba(0,255,136,0.4)';
+    });
+  });
+
+  // Project card mouse tracking
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+      const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+
+  // Expand/collapse experience
+  function toggleExp(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Intersection observer for fade-up
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Typing effect in hero
+  const prompts = [
+    'kubectl get pods --all-namespaces',
+    'terraform plan -out=prod.tfplan',
+    'prometheus --check-slo',
+    'python3 automate_toil.py',
+    'helm upgrade --install app ./chart'
+  ];
+  let pi = 0, ci = 0, typing = true;
+  const promptEl = document.querySelector('.hero-prompt');
+
+  function typeLoop() {
+    if (typing) {
+      if (ci <= prompts[pi].length) {
+        promptEl.textContent = prompts[pi].slice(0, ci++);
+        setTimeout(typeLoop, 60);
+      } else {
+        typing = false;
+        setTimeout(typeLoop, 2000);
+      }
+    } else {
+      if (ci > 0) {
+        promptEl.textContent = prompts[pi].slice(0, --ci);
+        setTimeout(typeLoop, 30);
+      } else {
+        typing = true;
+        pi = (pi + 1) % prompts.length;
+        setTimeout(typeLoop, 400);
+      }
+    }
+  }
+  typeLoop();
+</script>
+</body>
+</html>
